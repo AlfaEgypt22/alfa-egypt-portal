@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AlfaEgy Portal</title>
+    <link rel="shortcut icon" href="assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Noto Kufi Arabic", Arial, sans-serif;
+            background: #f5f7fb;
+            color: #181c32;
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        .login-card {
+            width: min(500px, 100%);
+            padding: 28px;
+            border: 1px solid #ddd;
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        .login-logo {
+            display: block;
+            width: 150px;
+            max-width: 55%;
+            margin: 0 auto 20px;
+        }
+
+        .login-title {
+            margin: 0 0 6px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .login-subtitle {
+            margin-bottom: 24px;
+            text-align: center;
+            color: #99a1b7;
+            font-weight: 600;
+        }
+
+        .login-field {
+            margin-bottom: 16px;
+        }
+
+        .login-input {
+            display: block;
+            width: 100%;
+            min-height: 54px;
+            padding: 13px 16px;
+            border: 1px solid #e1e5ee;
+            border-radius: 8px;
+            background: #fff;
+            color: #181c32;
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.4;
+            pointer-events: auto;
+            -webkit-user-select: text;
+            user-select: text;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .login-input:focus {
+            outline: 0;
+            border-color: #009ef7;
+            box-shadow: 0 0 0 3px rgba(0, 158, 247, .12);
+        }
+
+        .password-mask {
+            -webkit-text-security: disc;
+            text-security: disc;
+        }
+
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin: 4px 0 22px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .forgot-row a {
+            color: #009ef7;
+            text-decoration: none;
+        }
+
+        .login-button {
+            width: 100%;
+            min-height: 48px;
+            border: 0;
+            border-radius: 8px;
+            background: #009ef7;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .login-notice {
+            display: none;
+            margin-top: 16px;
+            text-align: center;
+            color: #d9214e;
+            font-weight: 700;
+        }
+
+        @media (max-width: 540px) {
+            .login-page {
+                align-items: flex-start;
+                padding-top: 44px;
+            }
+
+            .login-card {
+                padding: 22px 18px;
+                border-radius: 14px;
+            }
+
+            .login-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-page">
+        <form class="login-card" id="loginForm" action="dashboard.html" method="get">
+            <img src="assets/logo.png" class="login-logo" alt="ALFA Egypt">
+
+            <h1 class="login-title">Login to your account</h1>
+            <div class="login-subtitle">Admin Panel</div>
+
+            <div class="login-field">
+                <input type="text" placeholder="Username" required value="" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" class="login-input">
+            </div>
+
+            <div class="login-field">
+                <input type="text" placeholder="Password" required name="password" autocomplete="off" autocapitalize="none" autocorrect="off" inputmode="text" spellcheck="false" class="login-input password-mask">
+            </div>
+
+            <div class="forgot-row">
+                <a href="forgot-password.html">Forgot Password ?</a>
+            </div>
+
+            <button type="submit" class="login-button">Sign In</button>
+            <div id="loginNotice" class="login-notice"></div>
+        </form>
+    </div>
+<script src="auth.js"></script>
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const formData = Object.fromEntries(new FormData(event.currentTarget).entries());
+        const notice = document.getElementById("loginNotice");
+        if (window.ALFA_AUTH.validate(formData.username, formData.password)) {
+            window.location.href = "dashboard.html";
+            return;
+        }
+        notice.textContent = "Invalid username or password.";
+        notice.style.display = "block";
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
